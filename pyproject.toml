@@ -1,12 +1,12 @@
 [project]
 # the name "calculator-lib" was already taken at the public PyPI repo.
-# Therefor, I had to add "-rubens" to the name below.
+# Therefore, I had to add "-rubens" to the name below.
 name = "calculator-lib-rubens"
 keywords = ["math", "calculator", "utility"]
-version = "0.2.6"
-description = "A python calculator library."
+version = "1.0.0"
+description = "A Python calculator library."
 authors = [
-    {name = "Rubens Gomes",email = "rubens.s.gomes@gmail.com"}
+    { name = "Rubens Gomes", email = "rubens.s.gomes@gmail.com" }
 ]
 maintainers = [
   { name = "Rubens Gomes", email = "rubens.s.gomes@gmail.com" }
@@ -19,7 +19,7 @@ classifiers = [
     #   3 - Alpha
     #   4 - Beta
     #   5 - Production/Stable
-    "Development Status :: 4 - Beta",
+    "Development Status :: 5 - Production/Stable",
     # Python versions supported.
     "Programming Language :: Python :: 3.14"
 ]

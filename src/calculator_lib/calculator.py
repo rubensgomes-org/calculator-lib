@@ -75,16 +75,31 @@ class Calculator:
         logger.debug("sqrt(%s) = %s", a, result)
         return result
 
-    def nth_root(self, a: float, n: float) -> float:
+    def nth_root(self, a: float, n: int) -> float:
         """Returns the n-th root of a.
 
         Raises:
-            ValueError: If n is zero, or if a is negative and n is
-                even.
+            ValueError: If n is not an integer, n is zero, a is not
+                finite, or a is negative and n is even.
         """
+        if not isinstance(n, int) or isinstance(n, bool):
+            logger.warning(
+                "Non-integer root degree attempted: nth_root(%s, %s)", a, n
+            )
+            raise ValueError("Root degree must be an integer")
         if n == 0:
             logger.warning("Zeroth root attempted: nth_root(%s, %s)", a, n)
             raise ValueError("Cannot take zeroth root")
+        if not math.isfinite(a):
+            logger.warning(
+                "Non-finite radicand attempted: nth_root(%s, %s)", a, n
+            )
+            raise ValueError("Cannot take root of a non-finite number")
+        if a == 0 and n < 0:
+            logger.warning(
+                "Negative root of zero attempted: nth_root(%s, %s)", a, n
+            )
+            raise ValueError("Cannot take a negative root of zero")
         if a < 0 and n % 2 == 0:
             logger.warning(
                 "Even root of negative number attempted: nth_root(%s, %s)", a, n
@@ -142,13 +157,27 @@ class Calculator:
         return result
 
     def floor(self, a: float) -> float:
-        """Returns the largest integer less than or equal to a."""
+        """Returns the largest integer less than or equal to a.
+
+        Raises:
+            ValueError: If a is not finite.
+        """
+        if not math.isfinite(a):
+            logger.warning("Non-finite number passed to floor: %s", a)
+            raise ValueError("Cannot floor a non-finite number")
         result = float(math.floor(a))
         logger.debug("floor(%s) = %s", a, result)
         return result
 
     def ceil(self, a: float) -> float:
-        """Returns the smallest integer greater than or equal to a."""
+        """Returns the smallest integer greater than or equal to a.
+
+        Raises:
+            ValueError: If a is not finite.
+        """
+        if not math.isfinite(a):
+            logger.warning("Non-finite number passed to ceil: %s", a)
+            raise ValueError("Cannot ceil a non-finite number")
         result = float(math.ceil(a))
         logger.debug("ceil(%s) = %s", a, result)
         return result
@@ -182,7 +211,18 @@ class Calculator:
         return result
 
     def exp(self, a: float) -> float:
-        """Returns e raised to the power a."""
-        result = math.exp(a)
+        """Returns e raised to the power a.
+
+        Raises:
+            ValueError: If a is non-finite or the result overflows.
+        """
+        if not math.isfinite(a):
+            logger.warning("Non-finite number passed to exp: %s", a)
+            raise ValueError("Cannot exponentiate a non-finite number")
+        try:
+            result = math.exp(a)
+        except OverflowError as exc:
+            logger.warning("Exponential result overflowed: exp(%s)", a)
+            raise ValueError("Exponential result is too large") from exc
         logger.debug("exp(%s) = %s", a, result)
         return result
