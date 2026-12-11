@@ -26,6 +26,14 @@ an `[Unreleased]` section that still holds only the empty `### Added` /
 
 ### Added
 
+### Changed
+
+### Fixed
+
+## [1.0.1] - 2026-12-11
+
+### Added
+
 - Added `uv.lock` to record resolved dependency versions.
 - Expanded calculator tests for signed-zero errors, negative divisors, root and
   power boundaries, rounding behavior, and exponential underflow.
