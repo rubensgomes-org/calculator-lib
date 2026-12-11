@@ -36,6 +36,9 @@ an `[Unreleased]` section that still holds only the empty `### Added` /
 
 ### Fixed
 
+- Added missing class docstrings to `TestPower` and `TestRoundNumber` to satisfy
+  Pylint.
+
 ## [1.0.0] - 2026-12-11
 
 ### Added

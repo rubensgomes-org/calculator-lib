@@ -75,6 +75,8 @@ class TestDivide:
 
 
 class TestPower:
+    """Tests for Calculator.power."""
+
     def test_positive_exponent(self, calc):
         assert calc.power(2, 3) == 8
 
@@ -301,6 +303,8 @@ class TestAbsolute:
 
 
 class TestRoundNumber:
+    """Tests for Calculator.round_number."""
+
     def test_round_down(self, calc):
         assert calc.round_number(3.3) == 3
 
