@@ -36,6 +36,7 @@ an `[Unreleased]` section that still holds only the empty `### Added` /
 
 ### Fixed
 
+- Added missing class docstrings to `TestFloor` and `TestCeil` to satisfy pylint.
 - Corrected “Therefor” to “Therefore” in `pyproject.toml`.
 - Capitalized “Python” in the project description.
 - Rejected non-integer degrees and non-finite radicands in `nth_root`.

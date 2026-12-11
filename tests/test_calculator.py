@@ -284,6 +284,8 @@ class TestRoundNumber:
 
 
 class TestFloor:
+    """Tests for Calculator.floor."""
+
     def test_positive_float(self, calc):
         assert calc.floor(3.7) == 3.0
 
@@ -304,6 +306,8 @@ class TestFloor:
 
 
 class TestCeil:
+    """Tests for Calculator.ceil."""
+
     def test_positive_float(self, calc):
         assert calc.ceil(3.2) == 4.0
 
