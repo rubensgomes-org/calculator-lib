@@ -21,7 +21,7 @@ on:
   workflow_dispatch:
     inputs:
       run-sonar:
-        description: 'Run the SonarCloud analysis and quality gate.'
+        description: 'Run the SonarCloud analysis and quality gate (main branch only).'
         required: false
         type: boolean
         default: true
@@ -40,7 +40,7 @@ jobs:
     name: Run static analysis, tests, and SonarCloud scan
     uses: rubensgomes-org/azure-workflows/.github/workflows/poetry-build-verify.yml@v0
     with:
-      run-sonar: ${{ inputs.run-sonar }}
+      run-sonar: ${{ inputs.run-sonar && github.ref == 'refs/heads/main' }}
     secrets:
       sonar-token: ${{ secrets.SONAR_TOKEN }}
 

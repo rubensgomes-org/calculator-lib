@@ -3,8 +3,9 @@
 #
 # Installs dependencies, then runs static type checking, static code
 # analysis, and unit test coverage. Runs on push or manual dispatch; the
-# SonarCloud scan and quality gate run only when dispatched with run-sonar
-# checked.
+# SonarCloud scan and quality gate run only when dispatched on main with
+# run-sonar checked; the organization does not allow quality gate access on
+# non-main branches.
 #
 # This project's source code and documentation were generated with the
 # assistance of Artificial Intelligence (AI). For more information, please
@@ -18,7 +19,7 @@ on:
     workflow_dispatch:
         inputs:
             run-sonar:
-                description: 'Run the SonarCloud analysis and quality gate.'
+                description: 'Run the SonarCloud analysis and quality gate (main branch only).'
                 required: false
                 type: boolean
                 default: false
@@ -35,7 +36,7 @@ jobs:
         name: Run static analysis, tests, and optional SonarCloud scan
         uses: rubensgomes-org/azure-workflows/.github/workflows/poetry-build-verify.yml@v0
         with:
-            run-sonar: ${{ inputs.run-sonar == true }}
+            run-sonar: ${{ inputs.run-sonar == true && github.ref == 'refs/heads/main' }}
         secrets:
             # Required only when dispatched with run-sonar checked.
             sonar-token: ${{ secrets.SONAR_TOKEN }}
