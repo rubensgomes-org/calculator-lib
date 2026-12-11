@@ -82,6 +82,7 @@ class Calculator:
             ValueError: If n is not an integer, n is zero, a is not
                 finite, or a is negative and n is even.
         """
+        # Validate input before computing the n-th root
         if not isinstance(n, int) or isinstance(n, bool):
             logger.warning(
                 "Non-integer root degree attempted: nth_root(%s, %s)", a, n
@@ -120,6 +121,7 @@ class Calculator:
         Raises:
             ValueError: If b is zero.
         """
+        # Validate input before computing the modulo
         if b == 0:
             logger.warning("Modulo by zero attempted: modulo(%s, %s)", a, b)
             raise ValueError("Cannot modulo by zero")

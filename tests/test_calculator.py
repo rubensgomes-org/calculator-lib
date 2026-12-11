@@ -65,6 +65,11 @@ class TestDivide:
         with pytest.raises(ValueError, match="Cannot divide by zero"):
             calc.divide(10, 0)
 
+    @pytest.mark.parametrize("zero", [0.0, -0.0])
+    def test_divide_by_signed_zero(self, calc, zero):
+        with pytest.raises(ValueError, match="Cannot divide by zero"):
+            calc.divide(10, zero)
+
     def test_negative_numbers(self, calc):
         assert calc.divide(-6, 3) == -2
 
@@ -82,6 +87,12 @@ class TestPower:
     def test_fractional_exponent(self, calc):
         assert calc.power(9, 0.5) == 3.0
 
+    def test_negative_base_with_integer_exponent(self, calc):
+        assert calc.power(-2, 3) == -8
+
+    def test_zero_to_positive_exponent(self, calc):
+        assert calc.power(0, 3) == 0
+
 
 class TestModulo:
     """Tests for Calculator.modulo."""
@@ -98,6 +109,14 @@ class TestModulo:
 
     def test_floats(self, calc):
         assert calc.modulo(5.5, 2) == 1.5
+
+    def test_negative_divisor(self, calc):
+        assert calc.modulo(10, -3) == -2
+
+    @pytest.mark.parametrize("zero", [0.0, -0.0])
+    def test_modulo_by_signed_zero(self, calc, zero):
+        with pytest.raises(ValueError, match="Cannot modulo by zero"):
+            calc.modulo(10, zero)
 
 
 class TestSqrt:
@@ -117,6 +136,9 @@ class TestSqrt:
             ValueError, match="Cannot take square root of a negative number"
         ):
             calc.sqrt(-1)
+
+    def test_positive_infinity(self, calc):
+        assert calc.sqrt(float("inf")) == float("inf")
 
 
 class TestLog10:
@@ -178,6 +200,9 @@ class TestExp:
     def test_negative(self, calc):
         assert calc.exp(-1) == pytest.approx(1 / 2.718281828459045)
 
+    def test_underflow_for_large_negative_input(self, calc):
+        assert calc.exp(-10000) == 0.0
+
     def test_overflow(self, calc):
         with pytest.raises(ValueError, match="Exponential result is too large"):
             calc.exp(10000)
@@ -200,6 +225,9 @@ class TestNthRoot:
 
     def test_fourth_root(self, calc):
         assert calc.nth_root(16, 4) == pytest.approx(2.0)
+
+    def test_first_root(self, calc):
+        assert calc.nth_root(-7, 1) == pytest.approx(-7.0)
 
     def test_negative_odd_root(self, calc):
         assert calc.nth_root(-27, 3) == pytest.approx(-3.0)
@@ -250,6 +278,9 @@ class TestFloorDivide:
     def test_negative_numbers(self, calc):
         assert calc.floor_divide(-7, 2) == -4
 
+    def test_negative_divisor(self, calc):
+        assert calc.floor_divide(7, -2) == -4
+
     def test_floor_divide_by_zero(self, calc):
         with pytest.raises(ValueError, match="Cannot floor divide by zero"):
             calc.floor_divide(10, 0)
@@ -281,6 +312,13 @@ class TestRoundNumber:
 
     def test_negative(self, calc):
         assert calc.round_number(-2.7) == -3
+
+    def test_ties_round_to_even(self, calc):
+        assert calc.round_number(2.5) == 2
+        assert calc.round_number(3.5) == 4
+
+    def test_round_to_negative_decimal_places(self, calc):
+        assert calc.round_number(125.0, -1) == 120.0
 
 
 class TestFloor:
