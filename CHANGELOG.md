@@ -36,7 +36,12 @@ an `[Unreleased]` section that still holds only the empty `### Added` /
 
 ### Fixed
 
-- Limited SonarCloud scans and quality gate checks to the `main` branch.
+- Limited SonarCloud analysis to the `main` branch.
+- Disabled quality-gate status polling in `sonar-project.properties` and
+  `pyproject.toml` to avoid the organization's access restriction while
+  preserving analysis uploads.
+- Updated workflow input descriptions and development documentation to clarify
+  that SonarCloud scans do not wait for or enforce the quality gate.
 - Added missing class docstrings to `TestFloor` and `TestCeil` to satisfy pylint.
 - Corrected “Therefor” to “Therefore” in `pyproject.toml`.
 - Capitalized “Python” in the project description.

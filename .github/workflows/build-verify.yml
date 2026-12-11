@@ -3,9 +3,9 @@
 #
 # Installs dependencies, then runs static type checking, static code
 # analysis, and unit test coverage. Runs on push or manual dispatch; the
-# SonarCloud scan and quality gate run only when dispatched on main with
-# run-sonar checked; the organization does not allow quality gate access on
-# non-main branches.
+# SonarCloud analysis runs only when dispatched on main with run-sonar
+# checked. The analysis is uploaded without waiting for quality gate status,
+# which this organization does not allow the scanner to retrieve.
 #
 # This project's source code and documentation were generated with the
 # assistance of Artificial Intelligence (AI). For more information, please
@@ -19,7 +19,7 @@ on:
     workflow_dispatch:
         inputs:
             run-sonar:
-                description: 'Run the SonarCloud analysis and quality gate (main branch only).'
+                description: 'Run the SonarCloud analysis (main branch only; does not wait for the quality gate).'
                 required: false
                 type: boolean
                 default: false

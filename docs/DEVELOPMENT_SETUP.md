@@ -170,8 +170,10 @@ in its own virtual environment.
     poetry run pip-audit --skip-editable
     ```
 
-- Run `sonar` static analysis and quality gate check. **NOTE:**
-  requires the `SONAR_TOKEN` environment variable with a valid API key.
+- Run `sonar` static analysis and upload the results. **NOTE:**
+  requires the `SONAR_TOKEN` environment variable with a valid API key. The
+  scanner does not wait for a quality gate status because the organization
+  does not allow access to that status.
 
     ```bash
     poetry run pytest

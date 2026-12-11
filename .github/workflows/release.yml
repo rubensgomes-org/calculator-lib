@@ -21,7 +21,7 @@ on:
   workflow_dispatch:
     inputs:
       run-sonar:
-        description: 'Run the SonarCloud analysis and quality gate (main branch only).'
+        description: 'Run the SonarCloud analysis (main branch only; does not wait for the quality gate).'
         required: false
         type: boolean
         default: true
