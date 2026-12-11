@@ -2,7 +2,7 @@
 
 [![python](https://img.shields.io/badge/python-3.14%2B-0969da?logo=python)](https://www.python.org/downloads/release/python-3147/)
 [![poetry](https://img.shields.io/badge/poetry-2.5%2B-0969da?logo=poetry)](https://python-poetry.org/)
-[![GitHub](https://img.shields.io/badge/GitHub-Actions-0969da?logo=github+actions)](https://github.com/features/actions)
+[![GitHub](https://img.shields.io/badge/GitHub-Actions-0969da?logo=github+actions)](https://github.com/rubensgomes-org/calculator-lib/actions)
 [![AI](https://img.shields.io/badge/AI-Assisted-d29922?logo=claude+code)](https://github.com/rubensgomes-org/calculator-lib/blob/main/AI_DISCLAIMER.md)
 [![license](https://img.shields.io/badge/license-MIT-1a7f37)](https://github.com/rubensgomes-org/calculator-lib/blob/main/LICENSE)
 
@@ -72,7 +72,7 @@ calc.divide(10, 2)  # 5.0
 ### Core Arithmetic
 
 | Method           | Description                        |
-|------------------|------------------------------------|
+| ---------------- | ---------------------------------- |
 | `add(a, b)`      | Returns the sum of `a` and `b`     |
 | `subtract(a, b)` | Returns `a` minus `b`              |
 | `multiply(a, b)` | Returns the product of `a` and `b` |
@@ -81,7 +81,7 @@ calc.divide(10, 2)  # 5.0
 ### Power & Roots
 
 | Method           | Description                         |
-|------------------|-------------------------------------|
+| ---------------- | ----------------------------------- |
 | `power(a, b)`    | Returns `a` raised to the power `b` |
 | `sqrt(a)`        | Returns the square root of `a`      |
 | `nth_root(a, n)` | Returns the n-th root of `a`        |
@@ -89,14 +89,14 @@ calc.divide(10, 2)  # 5.0
 ### Modulo & Integer Math
 
 | Method               | Description                           |
-|----------------------|---------------------------------------|
+| -------------------- | ------------------------------------- |
 | `modulo(a, b)`       | Returns the remainder of `a / b`      |
 | `floor_divide(a, b)` | Returns the floor division of `a / b` |
 
 ### Absolute & Rounding
 
 | Method                        | Description                            |
-|-------------------------------|----------------------------------------|
+| ----------------------------- | -------------------------------------- |
 | `absolute(a)`                 | Returns the absolute value of `a`      |
 | `round_number(a, decimals=0)` | Rounds `a` to the given decimal places |
 | `floor(a)`                    | Returns the largest integer <= `a`     |
@@ -105,7 +105,7 @@ calc.divide(10, 2)  # 5.0
 ### Logarithmic & Exponential
 
 | Method     | Description                          |
-|------------|--------------------------------------|
+| ---------- | ------------------------------------ |
 | `log10(a)` | Returns the base-10 logarithm of `a` |
 | `ln(a)`    | Returns the natural logarithm of `a` |
 | `exp(a)`   | Returns *e* raised to the power `a`  |

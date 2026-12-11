@@ -28,7 +28,20 @@ an `[Unreleased]` section that still holds only the empty `### Added` /
 
 ### Changed
 
+- Set the next release version to `1.0.0`.
+- Marked the project as `Development Status :: 5 - Production/Stable`.
+- Updated the GitHub Actions badge link to the repository's Actions page.
+- Standardized Markdown table separator formatting in `README.md`.
+- Standardized author metadata formatting in `pyproject.toml`.
+
 ### Fixed
+
+- Corrected “Therefor” to “Therefore” in `pyproject.toml`.
+- Capitalized “Python” in the project description.
+- Rejected non-integer degrees and non-finite radicands in `nth_root`.
+- Returned `ValueError` for negative roots of zero.
+- Returned `ValueError` for non-finite inputs to `exp`, `floor`, and `ceil`.
+- Converted exponential overflow to `ValueError`.
 
 ## [0.2.5] - 2026-10-02
 

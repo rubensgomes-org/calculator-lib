@@ -178,6 +178,19 @@ class TestExp:
     def test_negative(self, calc):
         assert calc.exp(-1) == pytest.approx(1 / 2.718281828459045)
 
+    def test_overflow(self, calc):
+        with pytest.raises(ValueError, match="Exponential result is too large"):
+            calc.exp(10000)
+
+    @pytest.mark.parametrize(
+        "value", [float("inf"), float("-inf"), float("nan")]
+    )
+    def test_non_finite(self, calc, value):
+        with pytest.raises(
+            ValueError, match="Cannot exponentiate a non-finite number"
+        ):
+            calc.exp(value)
+
 
 class TestNthRoot:
     """Tests for Calculator.nth_root."""
@@ -191,6 +204,15 @@ class TestNthRoot:
     def test_negative_odd_root(self, calc):
         assert calc.nth_root(-27, 3) == pytest.approx(-3.0)
 
+    def test_negative_degree(self, calc):
+        assert calc.nth_root(-8, -3) == pytest.approx(-0.5)
+
+    def test_negative_degree_of_zero(self, calc):
+        with pytest.raises(
+            ValueError, match="Cannot take a negative root of zero"
+        ):
+            calc.nth_root(0, -3)
+
     def test_even_root_of_negative(self, calc):
         with pytest.raises(
             ValueError, match="Cannot take even root of a negative number"
@@ -200,6 +222,20 @@ class TestNthRoot:
     def test_zeroth_root(self, calc):
         with pytest.raises(ValueError, match="Cannot take zeroth root"):
             calc.nth_root(8, 0)
+
+    @pytest.mark.parametrize("degree", [1.5, True])
+    def test_non_integer_degree(self, calc, degree):
+        with pytest.raises(ValueError, match="Root degree must be an integer"):
+            calc.nth_root(8, degree)
+
+    @pytest.mark.parametrize(
+        "radicand", [float("inf"), float("-inf"), float("nan")]
+    )
+    def test_non_finite_radicand(self, calc, radicand):
+        with pytest.raises(
+            ValueError, match="Cannot take root of a non-finite number"
+        ):
+            calc.nth_root(radicand, 2)
 
 
 class TestFloorDivide:
@@ -257,6 +293,15 @@ class TestFloor:
     def test_integer(self, calc):
         assert calc.floor(5.0) == 5.0
 
+    @pytest.mark.parametrize(
+        "value", [float("inf"), float("-inf"), float("nan")]
+    )
+    def test_non_finite(self, calc, value):
+        with pytest.raises(
+            ValueError, match="Cannot floor a non-finite number"
+        ):
+            calc.floor(value)
+
 
 class TestCeil:
     def test_positive_float(self, calc):
@@ -267,3 +312,10 @@ class TestCeil:
 
     def test_integer(self, calc):
         assert calc.ceil(5.0) == 5.0
+
+    @pytest.mark.parametrize(
+        "value", [float("inf"), float("-inf"), float("nan")]
+    )
+    def test_non_finite(self, calc, value):
+        with pytest.raises(ValueError, match="Cannot ceil a non-finite number"):
+            calc.ceil(value)
