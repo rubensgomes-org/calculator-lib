@@ -28,6 +28,14 @@ an `[Unreleased]` section that still holds only the empty `### Added` /
 
 ### Changed
 
+### Fixed
+
+## [1.0.0] - 2026-12-11
+
+### Added
+
+### Changed
+
 - Set the next release version to `1.0.0`.
 - Marked the project as `Development Status :: 5 - Production/Stable`.
 - Updated the GitHub Actions badge link to the repository's Actions page.
