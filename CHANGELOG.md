@@ -30,6 +30,9 @@ an `[Unreleased]` section that still holds only the empty `### Added` /
 
 ### Fixed
 
+- Corrected the workflow input description syntax in
+  `.github/workflows/build-verify.yml`.
+
 ## [1.0.1] - 2026-12-11
 
 ### Added
