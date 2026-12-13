@@ -41,6 +41,8 @@ an `[Unreleased]` section that still holds only the empty `### Added` /
 ### Changed
 
 - Clarified validation ordering for nth-root and modulo calculations.
+- Updated SonarCloud build verification to run on pushes and manual dispatch
+  and wait for the quality gate result.
 
 ### Fixed
 

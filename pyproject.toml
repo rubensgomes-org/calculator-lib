@@ -5,12 +5,8 @@ name = "calculator-lib-rubens"
 keywords = ["math", "calculator", "utility"]
 version = "1.0.2"
 description = "A Python calculator library."
-authors = [
-    { name = "Rubens Gomes", email = "rubens.s.gomes@gmail.com" }
-]
-maintainers = [
-  { name = "Rubens Gomes", email = "rubens.s.gomes@gmail.com" }
-]
+authors = [{ name = "Rubens Gomes", email = "rubens.s.gomes@gmail.com" }]
+maintainers = [{ name = "Rubens Gomes", email = "rubens.s.gomes@gmail.com" }]
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.14,<4.0.0"
@@ -21,10 +17,9 @@ classifiers = [
     #   5 - Production/Stable
     "Development Status :: 5 - Production/Stable",
     # Python versions supported.
-    "Programming Language :: Python :: 3.14"
+    "Programming Language :: Python :: 3.14",
 ]
-dependencies = [
-]
+dependencies = []
 
 [build-system]
 requires = ["poetry-core>=2.5,<3.0.0"]
@@ -78,7 +73,7 @@ mypy_path = "src"
 ignore_missing_imports = true
 
 [tool.poetry]
-packages = [{include = "calculator_lib", from = "src"}]
+packages = [{ include = "calculator_lib", from = "src" }]
 
 [tool.pytest.ini_options]
 addopts = "--cov --cov-report=term-missing --cov-report=xml"
@@ -88,7 +83,7 @@ addopts = "--cov --cov-report=term-missing --cov-report=xml"
 organization = "rubensgomes-org"
 projectKey = "rubensgomes-org_calculator-lib"
 projectName = "calculator-lib"
-qualitygate.wait = false
+qualitygate.wait = true
 sources = "src/"
 sourceEncoding = "UTF-8"
 python.version = "3.14"
