@@ -26,6 +26,14 @@ an `[Unreleased]` section that still holds only the empty `### Added` /
 
 ### Added
 
+### Changed
+
+### Fixed
+
+## [1.0.3] - 2026-12-14
+
+### Added
+
 - Added GitHub Copilot project instructions in
   `.github/copilot-instructions.md`.
 
